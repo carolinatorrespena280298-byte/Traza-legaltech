@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153b4a">
+<title>TRAZA 2.0 — Alquila con claridad</title>
+<style>
+:root{
+ --ink:#183944;--navy:#153b4a;--navy2:#1c5360;--teal:#168f80;--teal2:#dff4ef;
+ --paper:#f6f9f8;--white:#fff;--muted:#6f8288;--line:#e3ece9;
+ --gold:#d49a42;--goldbg:#fff5e4;--red:#c85b58;--redbg:#fff0ef;
+ --green:#23866d;--greenbg:#e8f6f0;--shadow:0 12px 35px rgba(21,59,74,.07);
+ --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #168f8055;outline-offset:2px}
+.app{min-height:100vh}
+.topbar{height:76px;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1220px)/2));position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;color:var(--navy)}
+.brandmark{width:40px;height:40px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;box-shadow:0 6px 15px #168f8030}
+.brandname{font-size:21px;font-weight:900;letter-spacing:1.8px;line-height:1}
+.brandtag{font-size:9px;letter-spacing:1.1px;color:#819198;font-weight:800;margin-top:5px}
+.topright{display:flex;align-items:center;gap:10px}
+.userchip{display:flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;background:#f2f7f5;border-radius:30px;font-size:12px;font-weight:750}
+.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#d9f0e9;color:var(--green);font-weight:900}
+.btn{border:0;background:var(--teal);color:white;padding:12px 17px;border-radius:12px;font-weight:800;box-shadow:0 6px 15px #168f8020;transition:.15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(.97)}
+.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none;padding:9px 11px}
+.btn.dark{background:var(--navy)}
+.btn.small{padding:9px 12px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.layout{max-width:1220px;margin:0 auto;padding:28px 22px 70px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:25px}
+.sidebar{position:sticky;top:98px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--shadow)}
+.navlabel{font-size:9px;letter-spacing:1.4px;color:#9aa9aa;font-weight:900;padding:8px 10px 12px}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#63777d;text-align:left;padding:12px;border-radius:12px;display:flex;align-items:center;gap:11px;font-weight:700;font-size:13px}
+.nav button:hover{background:#f5f9f7}
+.nav button.active{background:var(--teal2);color:#137e70}
+.navicon{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#f1f5f3;font-size:15px}
+.nav button.active .navicon{background:#ccebe2}
+.sidehelp{margin-top:18px;background:#f5f9f7;border-radius:14px;padding:14px}
+.sidehelp b{display:block;font-size:12px;margin-bottom:4px}
+.sidehelp p{font-size:11px;color:var(--muted);margin:0 0 9px}
+.main{min-width:0}
+.screen{display:none;animation:fade .22s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--teal);font-weight:900}
+h1{font-size:clamp(26px,3.4vw,34px);line-height:1.16;letter-spacing:-.8px;margin:7px 0 8px;color:var(--navy)}
+h2{font-size:18px;letter-spacing:-.25px;margin:0;color:var(--navy)}
+h3{font-size:15px;margin:0 0 5px;color:var(--navy)}
+.lead{font-size:14px;line-height:1.7;color:var(--muted);max-width:760px;margin:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(120deg,#153b4a 0%,#205f68 100%);color:#fff;border-radius:24px;padding:31px;position:relative;overflow:hidden;box-shadow:0 15px 35px #153b4a18}
+.hero:after{content:"T";position:absolute;right:40px;top:-78px;font-size:270px;font-weight:900;color:#ffffff0a;pointer-events:none}
+.hero .eyebrow{color:#8de0d0}
+.hero h1{color:#fff;font-size:clamp(30px,4.2vw,45px);max-width:620px;margin:12px 0}
+.hero p{color:#d1e4e4;max-width:600px;line-height:1.7;font-size:15px}
+.hero .btn.secondary{background:#ffffff;color:var(--navy);border:0}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+.grid{display:grid;gap:15px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{padding:17px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.metric .m-label{font-size:11px;color:var(--muted);font-weight:700}
+.metric strong{display:block;font-size:27px;letter-spacing:-.7px;color:var(--navy);margin:5px 0 1px}
+.metric small{font-size:10px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sectionhead p{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:30px;font-size:10px;font-weight:900;background:#eef3f2;color:#61777b}
+.pill.green{background:var(--greenbg);color:var(--green)}
+.pill.amber{background:var(--goldbg);color:#9a6a20}
+.pill.red{background:var(--redbg);color:var(--red)}
+.feature{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.feature:last-child{border:0;padding-bottom:0}
+.featureicon{flex:none;width:39px;height:39px;border-radius:13px;background:var(--teal2);display:grid;place-items:center;font-size:18px}
+.feature p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.how{background:#f4f9f7;border:1px solid #e6f0ec;border-radius:15px;padding:15px;margin-top:14px}
+.how-title{font-size:10px;letter-spacing:1.1px;color:#168778;font-weight:900;margin-bottom:9px}
+.howstep{display:flex;gap:10px;margin:9px 0;align-items:flex-start}
+.howstep .n{width:23px;height:23px;flex:none;border-radius:8px;background:#d8f0e8;color:#137d6d;display:grid;place-items:center;font-size:11px;font-weight:900}
+.howstep b{font-size:12px}
+.howstep span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.field{display:grid;gap:7px;margin:14px 0}
+.field label{font-size:12px;font-weight:850;color:#294b55}
+.field input,.field textarea,.field select{width:100%;border:1px solid #dce7e4;border-radius:12px;padding:13px 14px;background:#fcfefd;color:var(--ink);outline:none}
+.field textarea{min-height:145px;resize:vertical;line-height:1.6}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 4px #168f8016}
+.hint{font-size:11px;color:var(--muted);line-height:1.5}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.callout{padding:13px 15px;border-radius:13px;background:#eff8f5;color:#426a68;font-size:12px;line-height:1.6;margin:14px 0}
+.callout.warn{background:var(--goldbg);color:#805d2a}
+.callout.red{background:var(--redbg);color:#8e4a48}
+.progress{height:6px;background:#edf2f0;border-radius:20px;overflow:hidden;margin:13px 0}
+.progress span{display:block;height:100%;background:var(--teal);border-radius:20px;transition:width .25s}
+.result{padding:16px;border:1px solid var(--line);border-radius:15px;margin:11px 0;background:#fff}
+.resulttop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.result p{font-size:12px;line-height:1.65;color:#63777d;margin:8px 0 0}
+.result .actiontext{font-size:12px;background:#f5f8f7;padding:10px;border-radius:10px;margin-top:10px;color:#39555e}
+.listrow{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.listrow:last-child{border:0}
+.listicon{width:34px;height:34px;border-radius:11px;background:#f1f6f4;display:grid;place-items:center}
+.listrow b{font-size:12px}
+.listrow small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.listrow .right{margin-left:auto;text-align:right;font-size:11px;color:var(--muted)}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.onboard{max-width:800px;margin:35px auto;background:#fff;border:1px solid var(--line);border-radius:25px;box-shadow:var(--shadow);overflow:hidden}
+.onboardtop{padding:24px 28px 0;display:flex;justify-content:space-between;align-items:center}
+.onboardbody{padding:26px 38px 34px}
+.onboardvisual{height:190px;border-radius:20px;background:linear-gradient(130deg,#e8f7f2,#f4f9f7);display:grid;place-items:center;margin-bottom:23px;position:relative;overflow:hidden}
+.illustration{width:210px;height:145px;position:relative}
+.illusdoc{position:absolute;left:34px;top:5px;width:100px;height:130px;background:white;border-radius:13px;box-shadow:0 8px 25px #1d615018;padding:18px 13px}
+.illusdoc i{display:block;height:6px;border-radius:6px;background:#dceae5;margin:8px 0}
+.illusdoc i:first-child{width:55%;background:#168f80}
+.illuscheck{position:absolute;right:20px;bottom:12px;width:66px;height:66px;border-radius:22px;background:#168f80;color:white;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 20px #168f8040}
+.illuscoin{position:absolute;right:30px;top:10px;width:40px;height:40px;border-radius:50%;background:#f7dca8;color:#966d2b;display:grid;place-items:center;font-weight:900}
+.onboardbody h1{font-size:30px}
+.onboardbody .lead{font-size:15px}
+.onboardfooter{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:24px}
+.dots{display:flex;gap:6px}
+.dots span{width:8px;height:8px;border-radius:20px;background:#dce7e3}
+.dots span.active{width:23px;background:var(--teal)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:white;padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:50;font-size:13px}
+.mobilebar{display:none}
+.smallmuted{font-size:11px;color:var(--muted)}
+.tablehead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.listrow a{color:var(--teal);font-weight:800;text-decoration:underline;font-size:11px}.footer{text-align:center;color:#91a0a1;font-size:10px;padding:25px 0}
+@media(max-width:900px){.layout{grid-template-columns:190px minmax(0,1fr);gap:15px;padding:20px 15px 50px}.grid.four{grid-template-columns:repeat(2,1fr)}.sidebar{top:90px}}
+@media(max-width:650px){
+ .topbar{height:65px;padding:0 14px}.brandname{font-size:18px}.brandtag{font-size:8px}.userchip span{display:none}
+ .layout{display:block;padding:15px 13px 95px}.sidebar{display:none}
+ .mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:#ffffffef;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}
+ .mobilebar button{border:0;background:transparent;color:#73858a;display:grid;justify-items:center;gap:2px;font-size:9px;font-weight:750;padding:5px 7px;border-radius:9px}
+ .mobilebar button.active{color:var(--teal);background:#eaf7f3}
+ .mobilebar i{font-style:normal;font-size:18px}
+ .grid.two,.grid.three{grid-template-columns:1fr}
+ .hero{padding:24px 20px;border-radius:20px}.hero h1{font-size:31px}.hero:after{right:-12px;font-size:180px}
+ .card{padding:16px;border-radius:17px}
+ .onboard{margin:10px auto;border-radius:20px}.onboardbody{padding:22px 20px 25px}.onboardtop{padding:18px 20px 0}
+ .onboardbody h1{font-size:26px}.onboardvisual{height:160px}
+ .onboardfooter .btn{padding:11px 13px}
+ .actions .btn{flex:1}
+}
+@media(max-width:390px){.mobilebar button{font-size:8px;padding:5px 4px}.grid.four{grid-template-columns:1fr 1fr}.metric strong{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">T</div><div><div class="brandname">TRAZA</div><div class="brandtag">ALQUILA CON CLARIDAD · DECIDE CON PODER</div></div></div>
+ <div class="topright"><div class="userchip"><div class="avatar" id="avatar">T</div><span id="userName">Tu espacio</span></div><button class="btn ghost small" onclick="restartGuide()" title="Volver a ver la guía">Ver guía</button></div>
+</header>
+
+<div id="onboarding" class="onboard" style="display:none">
+ <div class="onboardtop"><div class="brand"><div class="brandmark" style="width:32px;height:32px;font-size:17px">T</div><div class="brandname" style="font-size:17px">TRAZA</div></div><button class="btn ghost small" onclick="finishOnboarding()">Omitir guía</button></div>
+ <div class="onboardbody">
+  <div class="onboardvisual"><div class="illustration"><div class="illusdoc"><i></i><i></i><i></i><i style="width:70%"></i><i style="width:85%"></i><i style="width:55%"></i></div><div class="illuscoin">✓</div><div class="illuscheck">✓</div></div></div>
+  <div class="eyebrow" id="onboardKicker">BIENVENIDO A TRAZA · 1 DE 3</div>
+  <h1 id="onboardTitle">Alquilar debería darte ilusión, no dudas.</h1>
+  <p class="lead" id="onboardText">TRAZA es tu guía digital para entender tu contrato, reconocer qué debes revisar y organizar tu alquiler en un solo lugar.</p>
+  <div class="progress"><span id="onboardProgress" style="width:33%"></span></div>
+  <div class="onboardfooter"><div class="dots"><span class="active"></span><span></span><span></span></div><button class="btn" id="onboardNext" onclick="nextOnboarding()">Continuar →</button></div>
+ </div>
+</div>
+
+<div id="appLayout" class="layout" style="display:none">
+<aside class="sidebar">
+ <div class="navlabel">TU ESPACIO</div>
+ <nav class="nav">
+  <button data-screen="home" class="active" onclick="navigate('home')"><span class="navicon">⌂</span>Inicio</button>
+  <button data-screen="review" onclick="navigate('review')"><span class="navicon">▤</span>Revisar contrato</button>
+  <button data-screen="negotiate" onclick="navigate('negotiate')"><span class="navicon">↔</span>Negociar</button>
+  <button data-screen="folder" onclick="navigate('folder')"><span class="navicon">▣</span>Mi alquiler</button>
+  <button data-screen="reminders" onclick="navigate('reminders')"><span class="navicon">◷</span>Fechas</button>
+ </nav>
+ <div class="sidehelp"><b>¿Primera vez aquí?</b><p>Te explicamos cada herramienta y qué puedes hacer con ella.</p><button class="btn secondary small" onclick="restartGuide()">Ver cómo funciona</button></div>
+ <div style="padding:13px 9px 2px"><span class="smallmuted">Versión demostrativa · 2.0</span></div>
+</aside>
+
+<main class="main">
+<section id="screen-home" class="screen active">
+ <div class="hero">
+  <div class="eyebrow">TU PRIMER ALQUILER, CON MÁS TRANQUILIDAD</div>
+  <h1>Hola<span id="helloName">, qué gusto verte</span> 👋</h1>
+  <p>Vamos paso a paso. Revisa lo que vas a firmar, entiende los puntos importantes y organiza tus compromisos sin complicarte con palabras difíciles.</p>
+  <div class="heroactions"><button class="btn" onclick="navigate('review')">Revisar mi contrato →</button><button class="btn secondary" onclick="navigate('folder')">Organizar mi alquiler</button></div>
+ </div>
+ <div class="grid four" style="margin-top:15px">
+  <div class="metric"><div class="m-label">Contratos revisados</div><strong id="metricContracts">0</strong><small>En este dispositivo</small></div>
+  <div class="metric"><div class="m-label">Puntos por revisar</div><strong id="metricAlerts">0</strong><small>Alertas orientativas</small></div>
+  <div class="metric"><div class="m-label">Pagos registrados</div><strong id="metricPayments">0</strong><small>En tu carpeta</small></div>
+  <div class="metric"><div class="m-label">Próximas fechas</div><strong id="metricDates">0</strong><small>Recordatorios guardados</small></div>
+ </div>
+ <div class="grid two" style="margin-top:15px">
+  <div class="card">
+   <div class="sectionhead"><div><h2>Tu ruta en TRAZA</h2><p>Un recorrido sencillo para cuidar tu alquiler.</p></div><span class="pill green">Paso a paso</span></div>
+   <div class="feature"><div class="featureicon">📄</div><div><h3>1. Revisa tu contrato</h3><p>Identifica condiciones que conviene entender o consultar antes de firmar.</p></div></div>
+   <div class="feature"><div class="featureicon">💬</div><div><h3>2. Prepara tus preguntas</h3><p>Convierte tus dudas en una conversación clara con el propietario.</p></div></div>
+   <div class="feature"><div class="featureicon">🗂️</div><div><h3>3. Organiza tus documentos</h3><p>Registra pagos, observaciones del inmueble y fechas importantes.</p></div></div>
+   <button class="btn secondary small" onclick="navigate('review')">Comenzar mi recorrido →</button>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>¿Qué hace TRAZA por ti?</h2><p>No necesitas saber de leyes para empezar.</p></div></div>
+   <div class="feature"><div class="featureicon">🧭</div><div><h3>Te orienta</h3><p>Te ayuda a reconocer qué partes del contrato merecen una segunda mirada.</p></div></div>
+   <div class="feature"><div class="featureicon">🔎</div><div><h3>Te lo explica fácil</h3><p>Presenta cada alerta con palabras cotidianas y una acción sugerida.</p></div></div>
+   <div class="feature"><div class="featureicon">🤝</div><div><h3>Te ayuda a conversar</h3><p>Prepara preguntas y mensajes para aclarar condiciones antes de acordar.</p></div></div>
+  </div>
+ </div>
+ <div class="callout">TRAZA ofrece orientación preventiva. No reemplaza la revisión de un abogado ni determina por sí sola si una cláusula es válida.</div>
+</section>
+
+<section id="screen-review" class="screen">
+ <div class="eyebrow">ENTIENDE ANTES DE FIRMAR</div><h1>Revisa tu contrato</h1><p class="lead">Aquí puedes compartir el texto de tu contrato para que TRAZA señale temas que conviene revisar. No necesitas entender términos legales: te explicaremos cada punto.</p>
+ <div class="grid two" style="margin-top:18px;align-items:start">
+  <div class="card">
+   <div class="sectionhead"><div><h2>1. Añade tu documento</h2><p>Usa un archivo de texto o pega el contenido.</p></div><span class="pill">Fácil de empezar</span></div>
+   <div class="field"><label for="docName">Nombre para identificarlo</label><input id="docName" placeholder="Ej. Alquiler departamento Miraflores"></div>
+   <div class="field"><label for="docText">Texto del contrato</label><textarea id="docText" placeholder="Pega aquí el texto del contrato o las cláusulas que quieres revisar..."></textarea><span class="hint">En esta versión puedes importar .txt, .md o .csv. Los PDF e imágenes se incorporarán en una siguiente versión.</span></div>
+   <div class="field"><label for="docFile">O selecciona un archivo</label><input id="docFile" type="file" accept=".txt,.md,.csv"></div>
+   <div class="actions"><button class="btn secondary" onclick="loadExample()">Probar con un contrato de ejemplo</button><button class="btn" onclick="analyzeContract()">Analizar contrato</button></div>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>¿Para qué sirve esta herramienta?</h2><p>Te ayuda a leer con más atención.</p></div><span class="featureicon">🔍</span></div>
+   <p class="lead" style="font-size:13px">TRAZA busca temas habituales que pueden generar dudas durante un alquiler, como la garantía, las penalidades, las reparaciones o las fechas de pago.</p>
+   <div class="how"><div class="how-title">¿CÓMO FUNCIONA?</div>
+    <div class="howstep"><div class="n">1</div><div><b>Compartes el texto</b><span>Pegas el contenido o importas un archivo compatible.</span></div></div>
+    <div class="howstep"><div class="n">2</div><div><b>TRAZA revisa señales</b><span>Busca palabras y condiciones que merecen atención.</span></div></div>
+    <div class="howstep"><div class="n">3</div><div><b>Recibes una explicación</b><span>Ves por qué conviene revisar el punto y qué podrías preguntar.</span></div></div>
+   </div>
+   <div class="callout warn">Consejo: antes de subir documentos, oculta números de identidad, firmas, teléfonos y otros datos personales si no son necesarios para la demostración.</div>
+  </div>
+ </div>
+ <div id="analysisOutput"></div>
+</section>
+
+<section id="screen-negotiate" class="screen">
+ <div class="eyebrow">CONVERSA CON CONFIANZA</div><h1>Prepara tu negociación</h1><p class="lead">Si algo no te queda claro, no tienes que improvisar. Elige el tema y TRAZA te ayudará a preparar preguntas y un mensaje respetuoso para el propietario.</p>
+ <div class="grid two" style="margin-top:18px;align-items:start">
+  <div class="card">
+   <h2>¿Qué quieres aclarar?</h2>
+   <div class="field"><label for="negTopic">Elige un tema</label><select id="negTopic"><option value="deposito">Depósito de garantía</option><option value="penalidad">Penalidad por terminar antes</option><option value="reparaciones">Reparaciones y mantenimiento</option><option value="pagos">Monto y fecha de pago</option><option value="acceso">Visitas y acceso a la vivienda</option><option value="inventario">Inventario y estado del inmueble</option></select></div>
+   <div class="field"><label for="negContext">Cuéntanos un poco más (opcional)</label><textarea id="negContext" style="min-height:95px" placeholder="Ej. El propietario me pide dos meses de garantía y no sé cuándo me los devolverá."></textarea></div>
+   <button class="btn" onclick="generateMessage()">Preparar mis preguntas →</button>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>¿Qué hace el asistente?</h2><p>Te ayuda a expresarte con claridad.</p></div><span class="featureicon">💬</span></div>
+   <div class="how">
+    <div class="how-title">ASÍ TE ACOMPAÑA TRAZA</div>
+    <div class="howstep"><div class="n">1</div><div><b>Identifica tu duda</b><span>Seleccionas la condición que quieres aclarar.</span></div></div>
+    <div class="howstep"><div class="n">2</div><div><b>Te propone preguntas</b><span>Te ayuda a pedir detalles concretos y verificables.</span></div></div>
+    <div class="howstep"><div class="n">3</div><div><b>Prepara un mensaje</b><span>Puedes editarlo, copiarlo y enviarlo por tu medio habitual.</span></div></div>
+   </div>
+   <div class="callout">Un mensaje sugerido no garantiza que la otra parte acepte el cambio. Procura que los acuerdos finales queden por escrito.</div>
+  </div>
+ </div>
+ <div id="messageOutput"></div>
+</section>
+
+<section id="screen-folder" class="screen">
+ <div class="eyebrow">TODO LO IMPORTANTE, EN UN SOLO LUGAR</div><h1>Mi alquiler</h1><p class="lead">Organiza tus pagos, comprobantes y fotografías del inmueble. Los registros se guardan localmente en este navegador.</p>
+ <div class="actions" style="margin-top:14px"><button class="btn secondary small" onclick="exportData()">Exportar mis registros</button></div>
+ <div class="grid three" style="margin-top:18px">
+  <div class="metric"><div class="m-label">Pagos registrados</div><strong id="payMetric">0</strong><small>Registros en este dispositivo</small></div>
+  <div class="metric"><div class="m-label">Pendientes</div><strong id="pendingMetric">0</strong><small>Marcados por el usuario</small></div>
+  <div class="metric"><div class="m-label">Próximo vencimiento</div><strong id="nextDueMetric">—</strong><small>Según tus recordatorios</small></div>
+ </div>
+ <div class="grid two" style="margin-top:18px;align-items:start">
+  <div class="card">
+   <div class="sectionhead"><div><h2>Historial de pagos</h2><p>Registra el período, monto y comprobante.</p></div><span class="featureicon">💳</span></div>
+   <div class="field"><label for="payConcept">Concepto</label><input id="payConcept" placeholder="Ej. Alquiler de enero"></div>
+   <div class="grid two"><div class="field"><label for="payPeriod">Período del alquiler</label><input id="payPeriod" placeholder="Ej. Enero 2027"></div><div class="field"><label for="payAmount">Monto (S/)</label><input id="payAmount" type="number" min="0.01" step=".01" placeholder="1200"></div></div>
+   <div class="grid two"><div class="field"><label for="payDate">Fecha de pago</label><input id="payDate" type="date"></div><div class="field"><label for="payStatus">Estado</label><select id="payStatus"><option value="declarado">Pago declarado por mí</option><option value="pendiente">Pendiente</option><option value="confirmado">Recepción confirmada por propietario</option></select></div></div>
+   <div class="field"><label for="payReceipt">Comprobante (PDF o imagen)</label><input id="payReceipt" type="file" accept="image/*,.pdf"><span class="hint">Adjuntar un archivo no verifica por sí solo que el propietario recibió el dinero.</span></div>
+   <button class="btn" onclick="addPayment()">Guardar registro de pago</button>
+   <div class="how"><div class="how-title">IMPORTANTE</div><p class="hint">TRAZA diferencia entre un pago declarado por ti, uno pendiente y uno cuya recepción fue confirmada por el propietario. Conserva también el comprobante original.</p></div>
+   <div id="paymentsList"></div>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>Inventario fotográfico</h2><p>Documenta el estado del inmueble.</p></div><span class="featureicon">🏠</span></div>
+   <div class="field"><label for="invPlace">Ambiente</label><select id="invPlace"><option>Sala</option><option>Cocina</option><option>Dormitorios</option><option>Baños</option><option>Lavandería</option><option>Otros ambientes</option></select></div>
+   <div class="field"><label for="invPhase">Tipo de registro</label><select id="invPhase"><option value="Entrega">Entrega / recepción</option><option value="Durante el alquiler">Durante el alquiler</option><option value="Devolución">Devolución del inmueble</option></select></div>
+   <div class="field"><label for="invNote">Descripción u observación</label><textarea id="invNote" style="min-height:85px" placeholder="Ej. Mancha de humedad junto a la ventana; pintura descascarada..."></textarea></div>
+   <div class="field"><label for="invPhoto">Fotografía (imagen)</label><input id="invPhoto" type="file" accept="image/*"><span class="hint">Procura que la fotografía muestre claramente el ambiente o desperfecto.</span></div>
+   <div class="actions"><button class="btn" onclick="addInventory()">Agregar fotografía / observación</button></div>
+   <div class="how"><div class="how-title">RECOMENDACIÓN</div><p class="hint">Registra la fecha y conserva fotografías originales. Si es posible, comparte el inventario con el propietario y deja constancia de su recepción.</p></div>
+   <div id="inventoryList"></div>
+  </div>
+ </div>
+</section>
+<section id="screen-reminders" class="screen">
+ <div class="eyebrow">ANTICÍPATE A LAS FECHAS IMPORTANTES</div><h1>Mis recordatorios</h1><p class="lead">Registra fechas de pago, vencimientos y otros compromisos del alquiler. TRAZA los ordenará para que puedas consultarlos fácilmente.</p>
+ <div class="grid two" style="margin-top:18px;align-items:start">
+  <div class="card">
+   <h2>Añadir una fecha</h2>
+   <div class="field"><label for="remTitle">¿Qué necesitas recordar?</label><input id="remTitle" placeholder="Ej. Pago mensual del alquiler"></div>
+   <div class="field"><label for="remDate">¿Para qué día?</label><input id="remDate" type="date"></div>
+   <button class="btn" onclick="addReminder()">Guardar recordatorio</button>
+   <div class="callout">En esta versión los recordatorios se muestran dentro de TRAZA. Todavía no envían notificaciones al celular ni correos.</div>
+  </div>
+  <div class="card">
+   <div class="sectionhead"><div><h2>Tu agenda</h2><p>Fechas que has guardado.</p></div><span class="featureicon">🗓️</span></div>
+   <div class="how"><div class="how-title">¿CÓMO TE AYUDA?</div>
+    <div class="howstep"><div class="n">1</div><div><b>Registras un compromiso</b><span>Escribes qué debes hacer y cuándo.</span></div></div>
+    <div class="howstep"><div class="n">2</div><div><b>TRAZA ordena tus fechas</b><span>Los eventos aparecen desde el más próximo.</span></div></div>
+    <div class="howstep"><div class="n">3</div><div><b>Consultas tu agenda</b><span>Revisas tus próximos compromisos cuando entres a la aplicación.</span></div></div>
+   </div>
+   <div id="remindersList"></div>
+  </div>
+ </div>
+</section>
+
+<section id="screen-guide" class="screen">
+ <div class="eyebrow">APRENDE A USAR TRAZA</div><h1>Tu guía rápida</h1><p class="lead">Estas son las herramientas que tienes a tu disposición y cómo interpretar lo que muestran.</p>
+ <div class="grid two" style="margin-top:18px">
+  <div class="card"><div class="featureicon">🔎</div><h2 style="margin:10px 0 6px">Análisis del contrato</h2><p class="lead" style="font-size:13px">Busca señales que merecen atención en el texto que compartes. No decide si una cláusula es legal o ilegal.</p><div class="result"><span class="pill red">Atención prioritaria</span><p>Hay una condición que conviene aclarar antes de firmar.</p></div><div class="result"><span class="pill amber">Conviene revisar</span><p>Falta precisión o sería útil pedir más detalles.</p></div><div class="result"><span class="pill green">Información clara</span><p>El texto incluye un dato identificable; aun así, verifica que sea correcto.</p></div></div>
+  <div class="card"><div class="featureicon">💬</div><h2 style="margin:10px 0 6px">Asistente de negociación</h2><p class="lead" style="font-size:13px">Prepara preguntas y mensajes para conversar. Revisa el texto antes de enviarlo y adapta el tono a tu situación.</p><div class="callout">Una recomendación es un punto de partida, no una garantía de resultado.</div></div>
+  <div class="card"><div class="featureicon">🗂️</div><h2 style="margin:10px 0 6px">Carpeta de alquiler</h2><p class="lead" style="font-size:13px">Te ayuda a registrar períodos, estados y comprobantes de pago, además de guardar fotografías por ambiente y etapa de entrega o devolución.</p></div>
+  <div class="card"><div class="featureicon">⏰</div><h2 style="margin:10px 0 6px">Recordatorios</h2><p class="lead" style="font-size:13px">Organiza fechas para consultarlas dentro de TRAZA. La demo no genera alertas automáticas fuera de la aplicación.</p></div>
+ </div>
+ <div class="callout warn"><b>Importante:</b> la versión actual es un prototipo demostrativo. El análisis usa reglas sencillas de palabras clave, no inteligencia artificial ni una base de datos jurídica. Para situaciones complejas, consulta a un profesional.</div>
+</section>
+<div class="footer">TRAZA 2.0 · Entiende lo que firmas, protege lo que es tuyo y conserva las evidencias de tu alquiler · Prototipo funcional demostrativo</div>
+</main>
+</div>
+
+<nav class="mobilebar" aria-label="Navegación principal">
+ <button data-screen="home" class="active" onclick="navigate('home')"><i>⌂</i>Inicio</button>
+ <button data-screen="review" onclick="navigate('review')"><i>▤</i>Contrato</button>
+ <button data-screen="negotiate" onclick="navigate('negotiate')"><i>↔</i>Negociar</button>
+ <button data-screen="folder" onclick="navigate('folder')"><i>▣</i>Mi alquiler</button>
+ <button data-screen="reminders" onclick="navigate('reminders')"><i>◷</i>Fechas</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORE='traza_experiencia_v3_';
+const db={
+ get(k, fallback=[]){try{return JSON.parse(localStorage.getItem(STORE+k)||JSON.stringify(fallback))}catch(e){return fallback}},
+ set(k,v){localStorage.setItem(STORE+k,JSON.stringify(v))}
+};
+let user=db.get('user',null), current='home', analysis=[], contractName='';
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function navigate(screen){
+ current=screen;
+ document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='screen-'+screen));
+ document.querySelectorAll('[data-screen]').forEach(el=>el.classList.toggle('active',el.dataset.screen===screen));
+ if(screen==='home')refreshDashboard();
+ if(screen==='folder')renderFolder();
+ if(screen==='reminders')renderReminders();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const onboardingSlides=[
+ {k:'BIENVENIDO A TRAZA · 1 DE 3',t:'Alquilar debería darte ilusión, no dudas.',p:'TRAZA es tu guía digital para entender tu contrato, reconocer qué debes revisar y organizar tu alquiler en un solo lugar.'},
+ {k:'ENTIENDE · 2 DE 3',t:'Te explicamos lo importante con palabras sencillas.',p:'Revisamos señales en el texto, como condiciones sobre depósitos, penalidades o reparaciones. Te contamos por qué conviene prestarles atención.'},
+ {k:'DECIDE · 3 DE 3',t:'Tú tienes el control de tu decisión.',p:'Prepara preguntas, registra tus pagos y guarda fechas importantes. TRAZA te orienta para que converses con mayor claridad.'}
+];
+let onboardIndex=0;
+function showOnboarding(){
+ $('onboarding').style.display='block';$('appLayout').style.display='none';document.querySelector('.mobilebar').style.display='none';renderOnboarding();
+}
+function renderOnboarding(){
+ let s=onboardingSlides[onboardIndex];$('onboardKicker').textContent=s.k;$('onboardTitle').textContent=s.t;$('onboardText').textContent=s.p;$('onboardProgress').style.width=((onboardIndex+1)/3*100)+'%';
+ document.querySelectorAll('.dots span').forEach((d,i)=>d.classList.toggle('active',i===onboardIndex));
+ $('onboardNext').textContent=onboardIndex===2?'Entrar a TRAZA →':'Continuar →';
+}
+function nextOnboarding(){if(onboardIndex<2){onboardIndex++;renderOnboarding()}else finishOnboarding()}
+function finishOnboarding(){
+ db.set('onboarded',true);$('onboarding').style.display='none';$('appLayout').style.display='grid';document.querySelector('.mobilebar').style.display='flex';
+ if(!user){let n=prompt('¿Cómo te gustaría que te llamemos? (opcional)');if(n&&n.trim()){user={name:n.trim()};db.set('user',user)}}
+ updateUser();navigate('home');
+}
+function restartGuide(){onboardIndex=0;showOnboarding()}
+function updateUser(){
+ let name=user?.name||'Tu espacio';$('userName').textContent=name;$('avatar').textContent=(name[0]||'T').toUpperCase();$('helloName').textContent=user?.name?', '+user.name.split(' ')[0]:'';
+}
+function refreshDashboard(){
+ const contracts=db.get('contracts',[]), payments=db.get('payments',[]), reminders=db.get('reminders',[]);
+ $('metricContracts').textContent=contracts.length;$('metricAlerts').textContent=analysis.length;$('metricPayments').textContent=payments.length;$('metricDates').textContent=reminders.length;
+}
+const sample=`CONTRATO DE ARRENDAMIENTO
+PRIMERA: El propietario entrega en alquiler el inmueble para uso de vivienda.
+SEGUNDA: La renta mensual será de S/ 1,200 y deberá pagarse el día 5 de cada mes.
+TERCERA: El inquilino entrega un depósito de garantía equivalente a dos meses de renta. El propietario podrá retener el depósito por cualquier daño o incumplimiento que considere.
+CUARTA: Si el inquilino decide retirarse antes del vencimiento, perderá automáticamente la totalidad del depósito y pagará una penalidad adicional de tres meses.
+QUINTA: Todas las reparaciones del inmueble, cualquiera sea su origen, serán asumidas por el inquilino.
+SEXTA: El propietario podrá ingresar al inmueble en cualquier momento para verificar su estado.`;
+function loadExample(){$('docName').value='Contrato de alquiler - ejemplo';$('docText').value=sample;toast('Ejemplo cargado. Ya puedes analizarlo.')}
+$('docFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{$('docText').value=await f.text();if(!$('docName').value)$('docName').value=f.name;toast('Archivo leído correctamente')}catch(err){toast('No se pudo leer este archivo')}});
+const rules=[
+ {keys:['depósito','deposito','garantía','garantia'],title:'Depósito de garantía',level:'red',why:'El texto menciona una garantía o depósito. Es importante saber en qué casos podrían descontarlo, cómo se comprobarían los daños y cuándo se devolvería el saldo.',consequence:'Si las condiciones no están claras, podrían surgir desacuerdos sobre los descuentos o la devolución del dinero al finalizar el alquiler.',recommendation:'Solicita que se indiquen los motivos objetivos de descuento, cómo se acreditarán los daños y el plazo y medio de devolución.',ask:'¿Podemos detallar qué descuentos serían permitidos, cómo se documentan y en qué plazo se devuelve la garantía?'},
+ {keys:['penalidad','multa','perderá automáticamente','perdera automaticamente'],title:'Penalidad por incumplimiento o salida',level:'red',why:'Aparece una penalidad o consecuencia económica. Conviene entender exactamente cuándo se aplica, cómo se calcula y si existe un plazo de aviso.',consequence:'Una penalidad poco precisa podría generar cobros inesperados o desacuerdos sobre el monto exigible.',recommendation:'Pide precisar los supuestos de aplicación, el cálculo, los límites y el aviso previo requerido.',ask:'¿Podemos precisar en qué situaciones se aplica esta penalidad, cómo se calcula y qué aviso previo se requiere?'},
+ {keys:['reparaciones','reparación','reparacion','mantenimiento'],title:'Reparaciones y mantenimiento',level:'amber',why:'El contrato habla de reparaciones. Es útil diferenciar el desgaste normal, los daños ocasionados por el uso y las reparaciones que ya existían o afectan la estructura.',consequence:'Una distribución ambigua de responsabilidades puede ocasionar que las partes discutan quién debe asumir un arreglo.',recommendation:'Solicita distinguir por escrito el mantenimiento ordinario, los daños atribuibles al uso y las reparaciones necesarias que corresponden al propietario.',ask:'¿Podemos especificar qué reparaciones corresponden al propietario y cuáles al inquilino?'},
+ {keys:['ingresar al inmueble','en cualquier momento','acceso al inmueble'],title:'Acceso del propietario',level:'amber',why:'El texto se refiere al ingreso a la vivienda. Conviene acordar cómo se coordinarán las visitas y qué aviso se dará, respetando la privacidad.',consequence:'Si no se acuerda un procedimiento, podrían producirse visitas no coordinadas o conflictos sobre la privacidad del hogar.',recommendation:'Propón aviso previo, coordinación de horarios y una excepción limitada para emergencias.',ask:'¿Podemos acordar un aviso previo y horarios razonables para las visitas, salvo una emergencia?'},
+ {keys:['renta mensual','alquiler','día 5','dia 5','fecha de pago'],title:'Monto y fecha de pago',level:'green',why:'El texto contiene referencias al pago o a la renta. Comprueba que el monto, la fecha, la moneda y el medio de pago coincidan con lo conversado.',consequence:'Si el monto, vencimiento o medio de pago no se identifica claramente, puede haber confusiones sobre cuándo y cómo cumplir.',recommendation:'Verifica que el contrato indique monto, moneda, fecha límite, cuenta o medio de pago y forma de constancia.',ask:'¿Podemos confirmar el monto, la fecha límite, el medio de pago y cómo recibiré la constancia?'}
+];
+function findClause(text,keys){
+ const lines=text.split(/\n|(?<=[.;])\s+/).map(x=>x.trim()).filter(Boolean);
+ const found=lines.find(line=>keys.some(k=>line.toLowerCase().includes(k)));
+ return found||'No se pudo aislar una oración específica. Revisa el apartado completo del contrato.';
+}
+function analyzeContract(){
+ const text=$('docText').value.trim();if(!text){toast('Primero pega el texto o carga el ejemplo');return}
+ contractName=$('docName').value.trim()||'Mi contrato de alquiler';
+ analysis=rules.filter(r=>r.keys.some(k=>text.toLowerCase().includes(k))).map(r=>({...r,original:findClause(text,r.keys)}));
+ if(!analysis.length)analysis=[{title:'Revisión general pendiente',level:'amber',original:'No se identificó una cláusula concreta con las reglas de esta demostración.',why:'No encontramos palabras clave de las categorías de esta demo. Eso no significa que el contrato esté libre de riesgos. Revisa identidad de las partes, inmueble, duración, renta, garantía, obligaciones y terminación.',consequence:'Una revisión basada en palabras clave puede pasar por alto condiciones relevantes redactadas de otra manera.',recommendation:'Lee el contrato completo y consulta las condiciones que no entiendas con un profesional.',ask:'¿Podemos revisar juntos las condiciones principales y dejar por escrito cualquier aclaración?'}];
+ let contracts=db.get('contracts',[]);contracts.unshift({name:contractName,date:new Date().toISOString().slice(0,10),count:analysis.length});db.set('contracts',contracts);
+ renderAnalysis();refreshDashboard();toast('Revisión orientativa completada');
+}
+function renderAnalysis(){
+ const high=analysis.filter(x=>x.level==='red').length, med=analysis.filter(x=>x.level==='amber').length;
+ const status=high?'Hay puntos importantes que aclarar':med?'Hay puntos que conviene revisar':'Revisa que los datos estén correctos';
+ const out=$('analysisOutput');
+ out.innerHTML=`<div class="card" style="margin-top:18px"><div class="sectionhead"><div><div class="eyebrow">RESULTADO DE TU REVISIÓN</div><h2 style="margin-top:5px">${esc(status)}</h2><p>${analysis.length} temas identificados en <b>${esc(contractName)}</b></p></div><span class="pill ${high?'red':med?'amber':'green'}">${high?'Atención':med?'Revisar':'Información'}</span></div>
+ <div class="callout">Una alerta no significa automáticamente que una cláusula sea ilegal. Es una señal para entender la condición y pedir una aclaración antes de decidir.</div>
+ ${analysis.map((a,i)=>`<div class="result"><div class="resulttop"><h3>${esc(a.title)}</h3><span class="pill ${a.level==='red'?'red':a.level==='amber'?'amber':'green'}">${a.level==='red'?'Riesgo alto':a.level==='amber'?'Requiere revisión':'Sin riesgo evidente identificado'}</span></div>
+ <p><b>Texto original:</b> “${esc(a.original)}”</p>
+ <div class="actions"><button class="btn secondary small" onclick="toggleDetail('detail-${i}')">¿Qué significa esto?</button><button class="btn small" onclick="useNegotiation(${i})">¿Cómo puedo negociar?</button></div>
+ <div id="detail-${i}" style="display:none;margin-top:12px"><div class="actiontext"><b>Explicación sencilla</b><br>${esc(a.why)}</div><div class="actiontext"><b>¿Por qué requiere atención?</b><br>${esc(a.consequence)}</div><div class="actiontext"><b>Recomendación</b><br>${esc(a.recommendation)}</div></div>
+ </div>`).join('')}
+ <div class="how"><div class="how-title">¿QUÉ PUEDES HACER AHORA?</div><div class="howstep"><div class="n">1</div><div><b>Lee cada explicación</b><span>Identifica qué parte del contrato quieres aclarar.</span></div></div><div class="howstep"><div class="n">2</div><div><b>Prepara tu conversación</b><span>Usa el botón de negociación para preparar un mensaje.</span></div></div><div class="howstep"><div class="n">3</div><div><b>Confirma por escrito</b><span>Guarda los acuerdos y documentos relacionados.</span></div></div></div>
+ <div class="callout warn">Alcance de esta demo: el análisis usa coincidencias de palabras clave y reglas predefinidas. No es inteligencia artificial, dictamen legal ni verificación de validez contractual. Los niveles son señales orientativas, no una calificación jurídica definitiva.</div>
+ <div class="actions"><button class="btn" onclick="navigate('negotiate')">Preparar preguntas →</button><button class="btn secondary" onclick="navigate('guide')">Cómo interpretar alertas</button></div></div>`;
+}
+function toggleDetail(id){const el=$(id);if(el)el.style.display=el.style.display==='none'?'block':'none'}
+function useNegotiation(i){const a=analysis[i];$('negTopic').value=a.title.toLowerCase().includes('depósito')?'deposito':a.title.toLowerCase().includes('penalidad')?'penalidad':a.title.toLowerCase().includes('reparaciones')?'reparaciones':a.title.toLowerCase().includes('acceso')?'acceso':a.title.toLowerCase().includes('pago')?'pagos':'inventario';$('negContext').value='Cláusula revisada: '+a.original+'\nQuisiera aclarar: '+a.recommendation;navigate('negotiate');generateMessage()}
+
+const messageTemplates={
+ deposito:'¿Podríamos detallar en el contrato en qué situaciones se podría descontar parte de la garantía, cómo se comprobarían esos daños y en qué plazo se devolvería el saldo?',
+ penalidad:'Quisiera entender mejor la condición de terminación anticipada. ¿Podemos precisar cuándo se aplicaría la penalidad, cómo se calcularía y qué plazo de aviso se necesita?',
+ reparaciones:'Para evitar confusiones, ¿podemos especificar qué reparaciones corresponden al propietario y cuáles al inquilino, diferenciando el desgaste normal de los daños atribuibles al uso?',
+ pagos:'¿Podemos dejar confirmados el monto de la renta, la fecha límite, el medio de pago y la forma en que recibiré una constancia?',
+ acceso:'¿Podemos acordar que las visitas se coordinen con aviso previo y en horarios razonables, salvo una emergencia?',
+ inventario:'¿Podemos adjuntar un inventario con fotografías fechadas del estado de cada ambiente y firmarlo al momento de la entrega?'
+};
+function generateMessage(){
+ const k=$('negTopic').value,ctx=$('negContext').value.trim(),msg=messageTemplates[k]+(ctx?'\n\nContexto: '+ctx:'');
+ $('messageOutput').innerHTML=`<div class="card" style="margin-top:18px"><div class="eyebrow">TU GUÍA PARA CONVERSAR</div><h2 style="margin:5px 0 12px">Preguntas que puedes plantear</h2><div class="result"><p>• ¿Podemos incluir esta precisión en el contrato?</p><p>• ¿Qué procedimiento seguiremos si surge un desacuerdo?</p><p>• ¿Podemos dejar constancia escrita de lo acordado?</p></div><div class="field"><label for="generatedMessage">Mensaje sugerido (puedes editarlo)</label><textarea id="generatedMessage" style="min-height:145px">${esc(msg)}</textarea></div><button class="btn" onclick="copyMessage()">Copiar mensaje</button><span class="hint" style="margin-left:10px">Revísalo y adáptalo antes de enviarlo.</span></div>`;
+}
+function copyMessage(){const t=$('generatedMessage').value;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(t).then(()=>toast('Mensaje copiado')).catch(()=>toast('Selecciona y copia el mensaje'))}else toast('Selecciona y copia el mensaje')}
+function fileAsDataUrl(file){return new Promise((resolve,reject)=>{if(!file)return resolve(null);const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
+async function addPayment(){
+ const c=$('payConcept').value.trim(),period=$('payPeriod').value.trim(),a=Number($('payAmount').value),d=$('payDate').value,status=$('payStatus').value,file=$('payReceipt').files[0];
+ if(!c||!period||!a||a<=0||!d){toast('Completa concepto, período, monto y fecha');return}
+ if(file&&file.size>1500000){toast('El archivo supera 1.5 MB. Usa una imagen o PDF más pequeño.');return}
+ try{const receipt=file?{name:file.name,type:file.type,data:await fileAsDataUrl(file)}:null;const arr=db.get('payments',[]);arr.unshift({id:Date.now(),c,period,a,d,status,receipt});db.set('payments',arr);['payConcept','payPeriod','payAmount','payDate','payReceipt'].forEach(id=>$(id).value='');$('payStatus').value='declarado';renderFolder();refreshDashboard();toast('Registro de pago guardado en este dispositivo')}catch(e){toast('No se pudo guardar el archivo. Prueba con uno más pequeño.')}}
+async function addInventory(){
+ const p=$('invPlace').value,phase=$('invPhase').value,n=$('invNote').value.trim(),file=$('invPhoto').files[0];if(!n&&!file){toast('Agrega una fotografía o escribe una observación');return}
+ if(file&&file.size>1500000){toast('La fotografía supera 1.5 MB. Elige una imagen más pequeña.');return}
+ try{const photo=file?{name:file.name,data:await fileAsDataUrl(file)}:null;const arr=db.get('inventory',[]);arr.unshift({id:Date.now(),p,phase,n,date:new Date().toISOString().slice(0,10),photo});db.set('inventory',arr);$('invNote').value='';$('invPhoto').value='';renderFolder();toast('Evidencia guardada en este dispositivo')}catch(e){toast('No se pudo guardar la fotografía. Prueba con una imagen más pequeña.')}}
+function renderFolder(){
+ const payments=db.get('payments',[]),items=db.get('inventory',[]),reminders=db.get('reminders',[]);
+ $('payMetric').textContent=payments.length;$('pendingMetric').textContent=payments.filter(x=>x.status==='pendiente').length;
+ const next=reminders.filter(x=>x.d>=new Date().toISOString().slice(0,10)).sort((a,b)=>a.d.localeCompare(b.d))[0];$('nextDueMetric').textContent=next?new Date(next.d+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short'}):'—';
+ $('paymentsList').innerHTML=payments.length?payments.map(x=>`<div class="listrow"><div class="listicon">💳</div><div style="min-width:0"><b>${esc(x.c)} · ${esc(x.period||'Período no indicado')}</b><small>${esc(x.d)} · ${x.status==='confirmado'?'Recepción confirmada por propietario':x.status==='pendiente'?'Pendiente':'Declarado por el usuario'}</small>${x.receipt?`<small>Adjunto: ${esc(x.receipt.name)} · <a href="${x.receipt.data}" download="${esc(x.receipt.name)}">Consultar / descargar</a></small>`:'<small>Sin comprobante adjunto</small>'}</div><div class="right">S/ ${Number(x.a).toFixed(2)}<br><span class="pill ${x.status==='confirmado'?'green':x.status==='pendiente'?'amber':''}">${x.status==='confirmado'?'Confirmado':x.status==='pendiente'?'Pendiente':'Declarado'}</span></div></div>`).join(''):'<div class="empty">Todavía no has registrado pagos.</div>';
+ $('inventoryList').innerHTML=items.length?items.map(x=>`<div class="listrow" style="align-items:flex-start"><div class="listicon">🏠</div><div style="min-width:0;flex:1"><b>${esc(x.p)} · ${esc(x.phase||'Registro')}</b><small>${esc(x.date||'')} ${esc(x.n||'')}</small>${x.photo?`<div style="margin-top:8px"><img src="${x.photo.data}" alt="Fotografía de ${esc(x.p)}" style="max-width:100%;max-height:180px;border-radius:12px;object-fit:cover"><br><a href="${x.photo.data}" download="${esc(x.photo.name)}">Descargar fotografía</a></div>`:''}</div></div>`).join(''):'<div class="empty">Aquí aparecerán las fotografías y observaciones del inmueble.</div>';
+}
+
+function addReminder(){
+ const t=$('remTitle').value.trim(),d=$('remDate').value;if(!t||!d){toast('Completa el nombre y la fecha');return}
+ const arr=db.get('reminders',[]);arr.push({t,d});arr.sort((a,b)=>a.d.localeCompare(b.d));db.set('reminders',arr);$('remTitle').value='';$('remDate').value='';renderReminders();refreshDashboard();toast('Recordatorio guardado');
+}
+function renderReminders(){
+ const arr=db.get('reminders',[]);$('remindersList').innerHTML=arr.length?arr.map(x=>`<div class="listrow"><div class="listicon">◷</div><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div><div class="right">${new Date(x.d+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short'})}</div></div>`).join(''):'<div class="empty">Todavía no tienes fechas guardadas.</div>';
+}
+function exportData(){
+ const data={producto:'TRAZA',usuario:user,contratos:db.get('contracts',[]),pagos:db.get('payments',[]),inventario:db.get('inventory',[]),recordatorios:db.get('reminders',[]),nota:'Datos de demostración local'};
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='traza_mis_datos.json';a.click();URL.revokeObjectURL(url);toast('Resumen exportado');
+}
+function resetAll(){if(!confirm('¿Quieres borrar los datos de demostración guardados en este navegador?'))return;Object.keys(localStorage).filter(k=>k.startsWith(STORE)).forEach(k=>localStorage.removeItem(k));user=null;analysis=[];refreshDashboard();updateUser();toast('Datos de demostración eliminados');showOnboarding()}
+function init(){
+ updateUser();
+ if(db.get('onboarded',false)){ $('onboarding').style.display='none';$('appLayout').style.display='grid';document.querySelector('.mobilebar').style.display='flex';navigate('home')}
+ else showOnboarding();
+ refreshDashboard();renderFolder();renderReminders();
+}
+init();
+</script>
+</body>
+</html>

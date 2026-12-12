@@ -1,0 +1,27 @@
+TRAZA 2.0 — Prototipo funcional, portable y adaptable a celular y computadora.
+
+INICIO
+1. Descomprime TRAZA_Experiencia_3_portable.zip.
+2. Abre index.html con Chrome, Edge, Firefox o Safari.
+3. Completa la guía inicial o ingresa directamente a TRAZA.
+4. En “Revisar contrato”, pega texto o usa el contrato de ejemplo.
+5. Abre cada alerta con “¿Qué significa esto?” o pasa a “¿Cómo puedo negociar?”.
+6. En “Mi alquiler”, registra períodos y estados de pago, adjunta comprobantes, agrega fotografías por ambiente y clasifica cada evidencia como entrega, durante el alquiler o devolución.
+7. En “Fechas”, registra vencimientos y otros recordatorios.
+
+MEJORAS TRAZA 2.0
+- Explicación desplegable de alertas contractuales: texto identificado, explicación sencilla, posibles consecuencias y recomendación.
+- Botón de negociación desde cada alerta para preparar un mensaje contextualizado.
+- Historial de pagos con concepto, período, monto, fecha, estado y archivo adjunto.
+- Diferenciación entre pago pendiente, pago declarado por el usuario y recepción confirmada por el propietario.
+- Inventario fotográfico por ambiente y etapa (entrega, durante el alquiler y devolución), con fecha y descripción.
+- Resumen de pagos registrados, pendientes y próximo vencimiento.
+- Exportación de registros en JSON.
+- Navegación y estilo visual originales conservados; diseño responsive.
+
+ALCANCE Y LIMITACIONES
+Esta es una demo frontend autocontenida. Los datos y archivos se guardan localmente en el navegador de este dispositivo; no hay backend, sincronización ni almacenamiento seguro permanente. Los archivos adjuntos están limitados a 1.5 MB por archivo para reducir problemas de almacenamiento local.
+El analizador usa reglas y coincidencias de palabras clave. No usa IA ni fuentes jurídicas conectadas, no emite dictámenes y no determina la validez de cláusulas. Los niveles son orientativos y no sustituyen una revisión profesional.
+La carga del contrato admite .txt, .md y .csv; no incluye OCR ni lectura de PDF de contrato.
+Los recordatorios se muestran dentro de la aplicación; no envían notificaciones push ni correos.
+No introduzcas contratos confidenciales ni datos personales reales en esta demostración.
